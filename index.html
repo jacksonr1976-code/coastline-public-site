@@ -1250,6 +1250,14 @@ body{min-width:0}
   </div>
 
 </footer>
+<aside id="coastline-analytics-preferences" aria-label="Optional website analytics" style="background:#f4f9fb;color:#002d4b;padding:14px 18px;font:14px/1.5 Arial,sans-serif;text-align:center;border-top:1px solid #c9dfe9">
+  <p><strong>Website analytics</strong> — Coastline uses optional Google Analytics to measure visits and successful quote requests. Analytics cookies are off unless you allow them. Contact details stay in the quote-request system. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">Google privacy information</a>.</p>
+  <p class="coastline-analytics-status" aria-live="polite"></p>
+  <div class="coastline-analytics-buttons" style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:8px">
+    <button type="button" data-analytics="allow" style="background:#fff;color:#002d4b;border:1px solid #002d4b;padding:10px 15px;border-radius:5px;font:inherit;cursor:pointer">Allow analytics</button>
+    <button type="button" data-analytics="decline" style="background:#fff;color:#002d4b;border:1px solid #002d4b;padding:10px 15px;border-radius:5px;font:inherit;cursor:pointer">Decline analytics</button>
+  </div>
+</aside>
 
 
 <script>
@@ -1290,6 +1298,7 @@ body{min-width:0}
       form.reset();
       status.textContent = result.duplicate ? "Your request is already in Coastline’s DayBoss inbox. We’ll follow up." : "Your quote request was sent to Coastline. We’ll follow up using the contact details you provided.";
       status.dataset.state = "success";
+      if (!result.duplicate && typeof window.coastlineTrackQuoteSuccess === "function") window.coastlineTrackQuoteSuccess();
     } catch {
       status.textContent = "We couldn’t send that request right now. Please call or text (843) 999-0171; your form remains available to retry.";
       status.dataset.state = "error";
@@ -1319,5 +1328,6 @@ body{min-width:0}
   });
 })();
 </script>
+<script defer src="/coastline-analytics.js"></script>
 </body>
 </html>
