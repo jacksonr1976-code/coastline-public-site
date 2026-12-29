@@ -39,6 +39,12 @@
       window.dataLayer.push((function(){return arguments;})('event','generate_lead',{send_to:id,page_location:page,page_referrer:referrer}));
     }
   };
+  document.addEventListener('click', (event) => {
+    if (!enabled || !live || !Array.isArray(window.dataLayer) || !(event.target instanceof Element)) return;
+    const link=event.target.closest('a[href^="tel:"],a[href^="sms:"]');
+    if (!link) return;
+    window.dataLayer.push((function(){return arguments;})('event',link.getAttribute('href').startsWith('tel:')?'click_to_call':'click_to_text',{send_to:id,page_location:page,page_referrer:referrer}));
+  });
   function disable() {
     enabled = false;
     window['ga-disable-' + id] = true;
