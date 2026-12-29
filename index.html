@@ -1267,6 +1267,9 @@ body{min-width:0}
   const status = document.getElementById("quote-status");
   const button = form.querySelector("button[type=submit]");
   const endpoint = "https://ucllgaiurtzpqdutyzpp.supabase.co/functions/v1/coastline-website-leads";
+  const areaCampaign = new URLSearchParams(location.search).get("utm_campaign");
+  const areas = {"surfside-beach":"Surfside Beach, SC","carolina-forest":"Carolina Forest, SC"};
+  if (Object.hasOwn(areas,areaCampaign) && !form.elements.service_area.value) form.elements.service_area.value = areas[areaCampaign];
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     status.textContent = "";
@@ -1296,9 +1299,9 @@ body{min-width:0}
       if (!response.ok || !result.ok) throw new Error(result.error || "send_failed");
       sessionStorage.removeItem("coastlineQuoteSubmissionKey");
       form.reset();
-      status.textContent = result.duplicate ? "Your request is already in Coastline’s DayBoss inbox. We’ll follow up." : "Your quote request was sent to Coastline. We’ll follow up using the contact details you provided.";
+      status.textContent = result.customer_inquiry === true ? (result.duplicate ? "Your request is already in Coastline’s DayBoss inbox. We’ll follow up." : "Your quote request was sent to Coastline. We’ll follow up using the contact details you provided.") : "Thank you. Your submission was received.";
       status.dataset.state = "success";
-      if (!result.duplicate && typeof window.coastlineTrackQuoteSuccess === "function") window.coastlineTrackQuoteSuccess();
+      if (result.customer_inquiry === true && !result.duplicate && typeof window.coastlineTrackQuoteSuccess === "function") window.coastlineTrackQuoteSuccess();
     } catch {
       status.textContent = "We couldn’t send that request right now. Please call or text (843) 999-0171; your form remains available to retry.";
       status.dataset.state = "error";
